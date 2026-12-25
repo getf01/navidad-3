@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06150f">
+  <title>¡Feliz Navidad, Heidi! 🎄✨</title>
+  <meta name="description" content="Una tarjeta navideña muy especial para Heidi, mi futura doctora favorita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Golden Scroll Progress Line -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Crisp Pine Forest Silhouette Horizon -->
+  <div class="horizon-forest" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path
+        class="forest-layer-back"
+        d="M0 160 L0 112 L32 80 L54 110 L86 72 L118 112 L152 68 L186 114 L222 86 L252 118 L286 64 L322 114 L356 88 L386 116 L422 70 L458 116 L496 82 L530 114 L568 62 L606 112 L642 86 L678 116 L716 74 L754 114 L792 80 L828 116 L868 66 L904 114 L942 88 L978 118 L1018 70 L1054 114 L1092 84 L1128 118 L1166 64 L1202 112 L1240 84 L1276 114 L1312 72 L1348 112 L1386 82 L1418 110 L1440 94 L1440 160 Z"
+      />
+      <path
+        class="forest-layer-front"
+        d="M0 160 L0 130 L24 98 L44 128 L68 92 L92 132 L122 104 L148 134 L176 96 L204 134 L238 110 L264 136 L296 88 L328 134 L362 108 L392 136 L426 94 L458 134 L492 112 L524 138 L556 96 L588 134 L622 108 L654 136 L688 90 L720 134 L756 112 L788 138 L824 96 L856 134 L890 108 L924 136 L958 92 L992 134 L1028 110 L1060 136 L1096 96 L1128 134 L1164 110 L1196 136 L1232 90 L1266 134 L1302 106 L1334 136 L1368 98 L1400 132 L1428 112 L1440 126 L1440 160 Z"
+      />
+    </svg>
+  </div>
+
+  <!-- Animated Fairy Lights Garland -->
+  <div class="lights-garland" aria-hidden="true">
+    <div class="lights-wire"></div>
+    <ul class="lights-list">
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--amber"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--amber"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--amber"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--amber"></li>
+      <li class="bulb bulb--emerald"></li>
+    </ul>
+  </div>
+
+  <!-- Twinkling Stars, Snowfall, Fireworks, Sleigh & Shooting Stars Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Golden Flash on Envelope Open -->
+  <div id="envelope-flash" class="envelope-flash" aria-hidden="true"></div>
+
+  <!-- Subtle Edge Vignette -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Scene 1: Clean Luxury Envelope -->
+  <main id="envelope-screen" class="envelope-screen">
+    <div class="envelope-stage">
+      <p class="season-badge">✦ Navidad 2026 ✦</p>
+      <h1 class="cover-title">Para Heidi</h1>
+      <p class="cover-subtitle">Tienes una carta especial esperando por ti...</p>
+
+      <div class="envelope-wrapper">
+        <div class="envelope-halo" aria-hidden="true"></div>
+        <div
+          id="envelope"
+          class="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir sobre navideño para Heidi"
+        >
+          <div class="envelope-shadow"></div>
+          <div class="envelope-back"></div>
+
+          <div class="envelope-letter">
+            <span class="mini-letter-ornament">✦</span>
+            <p class="mini-letter-greeting">Querida Heidi</p>
+            <span class="mini-letter-line"></span>
+            <span class="mini-letter-line short"></span>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-ribbon-v" aria-hidden="true"></div>
+          <div class="envelope-ribbon-h" aria-hidden="true"></div>
+          <div class="envelope-sheen" aria-hidden="true"></div>
+          <div class="envelope-flap"></div>
+
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-inner">H</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="open-hint">
+        <span class="hint-dot"></span>
+        Toca el sobre para abrirlo
+        <span class="hint-dot"></span>
+      </p>
+    </div>
+  </main>
+
+  <!-- Scene 2: Revealed Christmas Card -->
+  <div id="card-content" class="card-content is-hidden" aria-hidden="true">
+    <!-- Hero Header -->
+    <header class="hero reveal">
+      <div class="hero-crest" aria-hidden="true">
+        <span class="crest-wing"></span>
+        <span
+          id="hero-star"
+          class="crest-star"
+          role="button"
+          tabindex="0"
+          aria-label="Lanzar una estrella fugaz"
+          title="Toca la estrella ✨"
+        >★</span>
+        <span class="crest-wing"></span>
+      </div>
+      <p class="hero-kicker">✦ Una carta de corazón ✦</p>
+      <h1 class="hero-title">¡Feliz Navidad, Heidi!</h1>
+      <div class="gold-divider" aria-hidden="true">
+        <span></span>
+        <span class="diamond">✦</span>
+        <span></span>
+      </div>
+      <p class="hero-subtitle">Más de 5 años de la mejor amistad</p>
+    </header>
+
+    <!-- Heirloom Parchment Letter (Exact Original Text Preserved) -->
+    <section class="section reveal" aria-label="Carta de Navidad">
+      <article class="letter-card">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+
+        <p class="letter-salutation">Mi querida Heidi,</p>
+
+        <div class="letter-body">
+          <p>
+            Hoy, en medio de luces, risas y esta noche tan especial, no quería dejar
+            pasar la Navidad sin recordarte lo muchísimo que significas para mí.
+            Ya son <strong>más de cinco años</strong> caminando en esta amistad, y
+            cuanto más tiempo pasa, más agradezco a la vida por haberte puesto en mi camino.
+          </p>
+          <p>
+            Gracias por ser tal como eres: por tus ocurrencias, por las charlas que
+            arreglan cualquier mal día, por hacerme reír hasta cuando no tenía ganas
+            y por estar ahí de una forma tan genuina. Contigo las cosas simples se
+            vuelven recuerdos inolvidables.
+          </p>
+          <p>
+            Tal vez no siempre te lo digo tan seguido ni con las palabras más bonitas,
+            así que hoy quiero dejarlo bien claro: <strong>te quiero muchísimo</strong>,
+            eres una persona increíblemente especial para mí y <strong>te amo</strong>
+            con todo el corazón. Nunca dudes de lo valiosa que eres ni de lo grande
+            que es el lugar que tienes en mi vida.
+          </p>
+          <p>
+            Deseo de verdad que esta Navidad te regale paz, abrazos bonitos, momentos
+            que te llenen el alma y toda la felicidad que te mereces — hoy y siempre.
+            Que nunca te falten motivos para sonreír, mi pequeña duende.
+          </p>
+        </div>
+
+        <div class="letter-signature">
+          <div
+            id="letter-seal"
+            class="letter-seal-svg"
+            role="button"
+            tabindex="0"
+            aria-label="Tocar sello para mensaje secreto"
+            title="Mensaje secreto"
+          >
+            <svg viewBox="0 0 72 72" width="60" height="60">
+              <defs>
+                <radialGradient id="stampWax" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#c93644" />
+                  <stop offset="55%" stop-color="#8b1a24" />
+                  <stop offset="100%" stop-color="#530b12" />
+                </radialGradient>
+              </defs>
+              <circle cx="36" cy="36" r="32" fill="url(#stampWax)" stroke="#d9ae52" stroke-width="2" />
+              <circle cx="36" cy="36" r="26" fill="none" stroke="rgba(243,210,122,0.58)" stroke-width="1.2" stroke-dasharray="3 2.5" />
+              <text x="36" y="44" text-anchor="middle" fill="#f7dd91" font-family="Playfair Display, serif" font-weight="700" font-size="25">H</text>
+            </svg>
+          </div>
+          <div class="signature-text-wrap">
+            <p class="signature-closing">Con todo mi cariño,</p>
+            <!-- Si quieres poner tu nombre, reemplaza "Tu mejor amigo" por tu nombre -->
+            <p class="signature-name">Tu mejor amigo 🎄❤️</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- NEW: Heartfelt In-Person Promises Section -->
+    <section class="section promises-section reveal" aria-label="Si te tuviera frente a mí hoy">
+      <div class="section-heading">
+        <p class="section-kicker">✦ De corazón a corazón ✦</p>
+        <h2 class="section-title">Si te tuviera frente a mí hoy...</h2>
+        <p class="section-subtitle">Toca cada promesa para leer lo que siempre quiero que recuerdes</p>
+      </div>
+
+      <div class="promises-list">
+        <div class="promise-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="promise-header">
+            <span class="promise-title">Siempre voy a estar para ti 🤍</span>
+            <span class="promise-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="promise-body-wrap">
+            <div class="promise-body-inner">
+              <p class="promise-text">
+                No importa la hora, la distancia ni cuánto tiempo pase sin vernos: cuando más me necesites,
+                ahí voy a estar para escucharte, apoyarte y recordarte que nunca estás sola.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="promise-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="promise-header">
+            <span class="promise-title">Perdón por mis tonterías 🙈💛</span>
+            <span class="promise-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="promise-body-wrap">
+            <div class="promise-body-inner">
+              <p class="promise-text">
+                Sé que a veces hago o digo mil tonterías, me paso de bromista o no sé expresarme bien…
+                disculpa todas esas veces. Si algo nunca cambia, es lo muchísimo que me importas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="promise-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="promise-header">
+            <span class="promise-title">Tu apoyo incondicional 🩺✨</span>
+            <span class="promise-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="promise-body-wrap">
+            <div class="promise-body-inner">
+              <p class="promise-text">
+                En los días pesados, en el cansancio de Medicina o cuando dudes de ti, recuerda que
+                siempre tienes a alguien aquí creyendo en ti y orgulloso de la persona increíble que eres.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="promise-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="promise-header">
+            <span class="promise-title">Un abrazo pendiente en persona 🫂🎄</span>
+            <span class="promise-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="promise-body-wrap">
+            <div class="promise-body-inner">
+              <p class="promise-text">
+                Todo esto que lees hoy te lo debo en un abrazo de verdad cuando por fin nos veamos.
+                Gracias por quedarte en mi vida estos más de 5 años, Heidi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hug-wrap">
+        <button id="hug-btn" class="hug-btn" type="button">
+          Mandar un abrazo de vuelta 🫂❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- 6 Personalized Flip Cards (Clean, No Progress Counter) -->
+    <section class="section reveal" aria-label="Nuestro idioma de más de 5 años">
+      <div class="section-heading">
+        <p class="section-kicker">✦ Solo tú y yo lo entendemos ✦</p>
+        <h2 class="section-title">Nuestro idioma de +5 años</h2>
+        <p class="section-subtitle">Toca cada tarjeta para descubrir el mensaje</p>
+      </div>
+
+      <div class="flip-grid">
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">🧝‍♀️</span>
+              <h3 class="flip-label">Duende &amp; el Alto</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">Duende &amp; el Alto</span>
+              <p>Siempre te molesto con que eres una pequeña duende y yo el alto… pero la verdad es que así de chiquita ocupas un lugar gigante en mi vida.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">🩺</span>
+              <h3 class="flip-label">Doctora Chapatina</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">Doctora Chapatina</span>
+              <p>Ya te falta poquito para terminar Medicina. Bromeo con que serás la Doctora Chapatina, pero en serio estoy demasiado orgulloso de ti: serás una doctora increíble.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">🤭</span>
+              <h3 class="flip-label">Mandarnos ALV</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">Mandarnos ALV</span>
+              <p>Nos mandamos alv de pura broma cada que podemos, pero los dos sabemos que detrás de cada pelea falsa hay un cariño gigante.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">😂</span>
+              <h3 class="flip-label">Pndja Oficial</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">Pndja Oficial</span>
+              <p>Nuestro apodo sagrado de mejores amigos. Es nuestra forma secreta de decir "te quiero muchísimo" sin ponernos cursis (bueno, hoy sí un poquito).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">✨</span>
+              <h3 class="flip-label">Pequeña</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">Pequeña</span>
+              <p>Pequeña en estatura, pero con un corazón enorme, una fuerza admirable y una luz que alegra cualquier día.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-icon" aria-hidden="true">🎄</span>
+              <h3 class="flip-label">+5 Años Juntos</h3>
+              <span class="flip-tap">Toca para ver</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-back-title">+5 Años Juntos</span>
+              <p>Más de cinco años de risas, charlas infinitas y aguantarnos mutuamente… ¡y todos los años que todavía nos faltan!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vintage Interactive Prescription Card for Future Dr. Heidi -->
+    <section class="section reveal" aria-label="La Receta Navideña">
+      <div class="section-heading">
+        <p class="section-kicker">✦ Especial para mi futura médica ✦</p>
+        <h2 class="section-title">La Receta Navideña</h2>
+      </div>
+
+      <article class="rx-card">
+        <header class="rx-header">
+          <div class="rx-symbol" aria-hidden="true">℞</div>
+          <div class="rx-title-block">
+            <h3 class="rx-title">Receta Oficial de Navidad</h3>
+            <p class="rx-subtitle">Dra. Heidi "Chapatina" • Próxima Médica Titulada 🩺</p>
+          </div>
+        </header>
+
+        <div class="rx-meta">
+          <div class="rx-field">
+            <span class="rx-field-label">Paciente:</span>
+            <span class="rx-field-value">Tu mejor amigo (el alto)</span>
+          </div>
+          <div class="rx-field">
+            <span class="rx-field-label">Diagnóstico:</span>
+            <span class="rx-field-value">Más de 5 años de risas, bromas y quererte demasiado</span>
+          </div>
+        </div>
+
+        <div class="rx-divider" aria-hidden="true"></div>
+
+        <p class="rx-section-label">Indicaciones:</p>
+        <ul class="rx-list">
+          <li><strong>1 dosis diaria</strong> de risas y chistes internos (aunque nos mandemos alv de broma).</li>
+          <li><strong>Abrazos ilimitados</strong> sin fecha de vencimiento.</li>
+          <li><strong>100% de orgullo</strong> por estar a nada de terminar Medicina.</li>
+          <li><strong>Efecto secundario:</strong> Sonreír al recordar lo especial que eres para mí.</li>
+        </ul>
+
+        <div class="rx-footer">
+          <div class="rx-stamp-wrap">
+            <div id="rx-stamp" class="rx-stamp" aria-live="polite">
+              <span>APROBADO</span>
+              <span class="rx-stamp-sub">DRA. HEIDI ✓</span>
+            </div>
+          </div>
+
+          <button id="rx-stamp-btn" class="rx-stamp-btn" type="button">
+            Sellar receta 🩺✨
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- NEW: Golden-Ticket Interactive Vouchers ("Cuponera Navideña") -->
+    <section class="section vouchers-section reveal" aria-label="Cuponera Navideña">
+      <div class="section-heading">
+        <p class="section-kicker">✦ Para canjear cuando quieras ✦</p>
+        <h2 class="section-title">Cuponera Navideña</h2>
+        <p class="section-subtitle">Toca un vale para guardarlo y mándame captura cuando lo quieras usar</p>
+      </div>
+
+      <div class="vouchers-list">
+        <div class="voucher-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="voucher-main">
+            <span class="voucher-code">Vale #01 • Salida Especial 🍰</span>
+            <p class="voucher-desc">Una comida, café o postre donde tú elijas. Yo invito, sin excusas.</p>
+          </div>
+          <div class="voucher-stub">
+            <span class="voucher-action">Tocar</span>
+            <span class="voucher-claimed">✓ Canjeable<br>Guardado</span>
+          </div>
+        </div>
+
+        <div class="voucher-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="voucher-main">
+            <span class="voucher-code">Vale #02 • Por Fin Vernos 🗓️✨</span>
+            <p class="voucher-desc">Porque casi nunca nos vemos y ya toca: vale por ese encuentro pendiente sin más excusas ni reprogramarlo.</p>
+          </div>
+          <div class="voucher-stub">
+            <span class="voucher-action">Tocar</span>
+            <span class="voucher-claimed">✓ Canjeable<br>Guardado</span>
+          </div>
+        </div>
+
+        <div class="voucher-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="voucher-main">
+            <span class="voucher-code">Vale #03 • Tregua Oficial 🤭✨</span>
+            <p class="voucher-desc">Un día entero sin mandarte alv ni decirte pndja (bueno, lo intentaré).</p>
+          </div>
+          <div class="voucher-stub">
+            <span class="voucher-action">Tocar</span>
+            <span class="voucher-claimed">✓ Canjeable<br>Guardado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Christmas Tree & Grand Finale -->
+    <section id="wish-section" class="section wish-section reveal" aria-label="Árbol de deseos de Navidad">
+      <div class="wish-box">
+        <p class="section-kicker">✦ Un poquito de magia ✦</p>
+        <h2 class="wish-title">Enciende tu árbol de deseos</h2>
+        <p class="wish-copy">
+          Toca el botón o directamente cada esfera del árbol para iluminarla con un deseo especial para tu Navidad.
+        </p>
+
+        <div class="tree-stage">
+          <svg
+            id="wish-tree"
+            class="wish-tree"
+            viewBox="0 0 240 270"
+            role="img"
+            aria-label="Árbol de Navidad con seis esferas interactivas y regalos"
+          >
+            <defs>
+              <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#25714d" />
+                <stop offset="100%" stop-color="#0f3825" />
+              </linearGradient>
+              <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e6141" />
+                <stop offset="100%" stop-color="#0b2a1c" />
+              </linearGradient>
+              <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4e2e1a" />
+                <stop offset="50%" stop-color="#6e4225" />
+                <stop offset="100%" stop-color="#3a2010" />
+              </linearGradient>
+              <linearGradient id="goldGarland" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(243,210,122,0.22)" />
+                <stop offset="50%" stop-color="rgba(255,232,160,0.88)" />
+                <stop offset="100%" stop-color="rgba(243,210,122,0.22)" />
+              </linearGradient>
+              <linearGradient id="giftCrimson" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#be2c3a" />
+                <stop offset="100%" stop-color="#6e131c" />
+              </linearGradient>
+              <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7dc8d" />
+                <stop offset="100%" stop-color="#b88928" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="120" cy="249" rx="84" ry="10" fill="rgba(0,0,0,0.42)" />
+            <rect x="107" y="216" width="26" height="30" rx="4" fill="url(#trunkGrad)" />
+
+            <path d="M120 112 L34 220 Q120 232 206 220 Z" fill="url(#treeGrad2)" stroke="rgba(243,210,122,0.26)" stroke-width="1" />
+            <path d="M120 72 L52 168 Q120 179 188 168 Z" fill="url(#treeGrad1)" stroke="rgba(243,210,122,0.3)" stroke-width="1" />
+            <path d="M120 36 L74 112 Q120 123 166 112 Z" fill="url(#treeGrad1)" stroke="rgba(243,210,122,0.34)" stroke-width="1" />
+
+            <path d="M84 96 Q120 116 156 95" fill="none" stroke="url(#goldGarland)" stroke-width="2" stroke-linecap="round" />
+            <path d="M64 148 Q120 174 176 146" fill="none" stroke="url(#goldGarland)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M46 202 Q120 230 195 200" fill="none" stroke="url(#goldGarland)" stroke-width="2.4" stroke-linecap="round" />
+
+            <circle class="tree-fairy" cx="95" cy="103" r="2.1" />
+            <circle class="tree-fairy f2" cx="122" cy="108" r="2.1" />
+            <circle class="tree-fairy f3" cx="147" cy="100" r="2.1" />
+            <circle class="tree-fairy f2" cx="76" cy="155" r="2.2" />
+            <circle class="tree-fairy" cx="102" cy="162" r="2.2" />
+            <circle class="tree-fairy f3" cx="136" cy="163" r="2.2" />
+            <circle class="tree-fairy" cx="164" cy="153" r="2.2" />
+            <circle class="tree-fairy f3" cx="62" cy="208" r="2.3" />
+            <circle class="tree-fairy f2" cx="94" cy="216" r="2.3" />
+            <circle class="tree-fairy" cx="144" cy="217" r="2.3" />
+            <circle class="tree-fairy f2" cx="178" cy="206" r="2.3" />
+
+            <g class="tree-gift" aria-hidden="true">
+              <rect x="52" y="220" width="38" height="30" rx="3" fill="url(#giftCrimson)" stroke="rgba(243,210,122,0.5)" stroke-width="0.9" />
+              <rect x="68" y="220" width="6" height="30" fill="#f3d27a" />
+              <rect x="52" y="232" width="38" height="5.5" fill="#f3d27a" />
+              <path d="M71 220 C62 211, 59 220, 68 220 M71 220 C80 211, 83 220, 74 220" fill="none" stroke="#f7dc8d" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <g class="tree-gift" aria-hidden="true">
+              <rect x="150" y="224" width="36" height="26" rx="3" fill="url(#giftGold)" stroke="rgba(255,244,198,0.55)" stroke-width="0.9" />
+              <rect x="165" y="224" width="6" height="26" fill="#9c1f2b" />
+              <rect x="150" y="234" width="36" height="5" fill="#9c1f2b" />
+              <path d="M168 224 C160 216, 158 224, 165 224 M168 224 C176 216, 178 224, 171 224" fill="none" stroke="#b82936" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <circle class="tree-ornament ornament-gold" data-wish="1" cx="120" cy="82" r="8.2" role="button" tabindex="0" aria-label="Encender deseo 1" />
+            <circle class="tree-ornament ornament-ruby" data-wish="2" cx="92" cy="132" r="8.6" role="button" tabindex="0" aria-label="Encender deseo 2" />
+            <circle class="tree-ornament ornament-emerald" data-wish="3" cx="148" cy="136" r="8.6" role="button" tabindex="0" aria-label="Encender deseo 3" />
+            <circle class="tree-ornament ornament-gold" data-wish="4" cx="120" cy="172" r="9.2" role="button" tabindex="0" aria-label="Encender deseo 4" />
+            <circle class="tree-ornament ornament-ruby" data-wish="5" cx="78" cy="194" r="9" role="button" tabindex="0" aria-label="Encender deseo 5" />
+            <circle class="tree-ornament ornament-gold" data-wish="6" cx="162" cy="195" r="9" role="button" tabindex="0" aria-label="Encender deseo 6" />
+
+            <path
+              class="tree-star"
+              d="M120 7 L125 20.4 L139.2 20.8 L127.8 29.8 L131.8 43.4 L120 35.2 L108.2 43.4 L112.2 29.8 L100.8 20.8 L115 20.4 Z"
+            />
+          </svg>
+        </div>
+
+        <button id="wish-btn" class="wish-btn" type="button">
+          Encender un deseo ✨
+        </button>
+
+        <div id="wish-display" class="wish-display" aria-live="polite">
+          <p class="wish-placeholder">Tu árbol espera el primer deseo...</p>
+        </div>
+
+        <div id="finale-banner" class="finale-banner" aria-live="polite" hidden>
+          <p class="finale-banner-kicker">✨ ¡Todos tus deseos están encendidos! ✨</p>
+          <p class="finale-banner-message">
+            ¡Feliz Navidad, Heidi! Que este año te cumpla cada sueño. Te quiero y te amo muchísimo ❤️🎄
+          </p>
+          <button id="more-fireworks-btn" class="more-fireworks-btn" type="button">
+            Lanzar más fuegos artificiales 🎆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="card-footer reveal">
+      <div class="gold-divider small" aria-hidden="true">
+        <span></span>
+        <span class="diamond">✦</span>
+        <span></span>
+      </div>
+      <p>Hecho con mucho cariño para Heidi • Navidad 2026 ✨</p>
+      <p class="footer-sub">Para mi pequeña duende y futura Doctora Chapatina 🩺🎄</p>
+    </footer>
+  </div>
+
+  <!-- Subtle Floating Magic Toast -->
+  <div id="magic-toast" class="magic-toast" role="status" aria-live="polite"></div>
+
+  <!-- Compact Floating Music Dock (Play/Pause + Next Track) -->
+  <div class="music-dock" role="group" aria-label="Controles de música navideña">
+    <button
+      id="music-toggle"
+      class="music-toggle"
+      type="button"
+      aria-label="Activar música navideña"
+      aria-pressed="false"
+      title="Música navideña"
+    >
+      <span class="music-icon" id="music-icon" aria-hidden="true">♪</span>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-label" id="music-label">Música</span>
+    </button>
+    <button
+      id="music-next"
+      class="music-next"
+      type="button"
+      aria-label="Siguiente canción"
+      title="Siguiente canción"
+    >⏭</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
